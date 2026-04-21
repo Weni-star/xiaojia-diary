@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小贾日记</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #fff5f7;
+            color: #4a3b42;
+            line-height: 1.8;
+        }
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid #fbc4d0;
+        }
+        h1 {
+            font-size: 2.5rem;
+            color: #d8657a;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            color: #e8a1b0;
+            font-size: 1rem;
+        }
+        .blog-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .post-item {
+            background: white;
+            border-radius: 24px;
+            border: 1px solid #fce4e8;
+            overflow: hidden;
+        }
+        .post-card {
+            padding: 24px 28px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .post-card:hover {
+            background: #fffafc;
+        }
+        .post-title {
+            font-size: 1.4rem;
+            color: #4a3b42;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .post-meta {
+            font-size: 0.85rem;
+            color: #e8a1b0;
+            margin-bottom: 8px;
+        }
+        .post-excerpt {
+            color: #6b5a62;
+            font-size: 0.95rem;
+        }
+        .read-hint {
+            margin-top: 12px;
+            font-size: 0.8rem;
+            color: #d8657a;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .read-hint::before {
+            content: "👇";
+            font-size: 0.7rem;
+        }
+        .post-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: #fffafc;
+            border-top: 1px solid #fce4e8;
+        }
+        .post-content.show {
+            max-height: 800px;
+        }
+        .post-inner {
+            padding: 28px;
+        }
+        .post-inner h2 {
+            color: #d8657a;
+            font-size: 1.3rem;
+            margin: 24px 0 12px 0;
+        }
+        .post-inner h2:first-of-type {
+            margin-top: 0;
+        }
+        .post-inner p {
+            margin-bottom: 16px;
+        }
+        .post-inner ul {
+            margin: 16px 0 20px 32px;
+        }
+        .post-inner li {
+            margin: 8px 0;
+        }
+        footer {
+            text-align: center;
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid #fce4e8;
+            color: #e8a1b0;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 640px) {
+            .container { padding: 24px 16px; }
+            .post-card { padding: 18px 20px; }
+            .post-inner { padding: 20px; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌸 小贾日记</h1>
+            <div class="subtitle">记录日常 · 收藏温柔</div>
+        </header>
+
+        <div class="blog-list">
+            <!-- 第一篇 -->
+            <div class="post-item">
+                <div class="post-card" onclick="togglePost(this)">
+                    <div class="post-title">第一篇：为什么想写日记</div>
+                    <div class="post-meta">2026年4月8日 · 3分钟阅读</div>
+                    <div class="post-excerpt">终于有了属于自己的小日记本。我想在这里记录每天的小确幸...</div>
+                    <div class="read-hint">点击展开阅读</div>
+                </div>
+                <div class="post-content">
+                    <div class="post-inner">
+                        <p>终于，我有了一个属于自己的小日记本。虽然它很简单，但每次打开都有一种安心的感觉。</p >
+
+                        <h2>💭 为什么想写日记？</h2>
+                        <p>日子过得太快了。有时候回头想想，上个月发生了什么，竟然有点模糊。我想把那些闪光的瞬间留下来——比如今天的晚霞特别美，比如路上遇到一只黏人的小猫，比如突然想明白了一件事。</p >
+                        <p>写日记也是一种整理心情的方式。开心的时候写下来，不开心的时候也写下来，写着写着心里就顺了。</p >
+
+                        <h2>📝 这里会有什么？</h2>
+                        <ul>
+                            <li><strong>日常小确幸</strong>：今天发生了什么开心的事</li>
+                            <li><strong>碎碎念</strong>：一些突然冒出来的想法</li>
+                            <li><strong>成长记录</strong>：学到了什么新东西</li>
+                        </ul>
+
+                        <h2>🌸 关于这个日记本</h2>
+                        <p>这个日记本是用代码搭的，完全免费。它就像一张白纸，我可以按照喜欢的样子慢慢装饰。浅粉色是我选的，暖暖的，每次打开心情都会变好一点。</p >
+
+                        <p>第一篇就写到这里。希望自己能坚持写下去，也希望读到这里的你，今天也遇到了值得开心的小事。</p >
+                        <p style="color:#e8a1b0; margin-top:24px;">—— 小贾 💗</p >
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第二篇（示例模板，以后可以加） -->
+            <div class="post-item">
+                <div class="post-card" onclick="togglePost(this)">
+                    <div class="post-title">第二篇：今天的晚霞特别美</div>
+                    <div class="post-meta">即将更新 · 预计3分钟阅读</div>
+                    <div class="post-excerpt">今天傍晚出门散步，抬头看到了粉紫色的晚霞...</div>
+                    <div class="read-hint">点击展开阅读</div>
+                </div>
+                <div class="post-content">
+                    <div class="post-inner">
+                        <p>✨ 这是你的第二篇文章占位符。你可以随时修改这里的文字内容。</p >
+                        <p>想写什么就写什么，想什么时候更新就什么时候更新。</p >
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            © 2026 小贾日记 · 用 ❤️ 和代码搭建
+        </footer>
+    </div>
+
+    <script>
+        function togglePost(cardElement) {
+            // 找到包含文章卡片的整个 .post-item
+            const postItem = cardElement.closest('.post-item');
+            const contentDiv = postItem.querySelector('.post-content');
+            const hintSpan = cardElement.querySelector('.read-hint');
+            
+            // 切换 show 类
+            contentDiv.classList.toggle('show');
+            
+            // 改变提示文字和小图标
+            if (contentDiv.classList.contains('show')) {
+                hintSpan.innerHTML = '👆 点击收起';
+                hintSpan.style.opacity = '0.7';
+            } else {
+                hintSpan.innerHTML = '👇 点击展开阅读';
+                hintSpan.style.opacity = '1';
+            }
+        }
+    </script>
+</body>
+</html>
